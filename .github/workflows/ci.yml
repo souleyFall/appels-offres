@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      # Récupère ton code
+      - uses: actions/checkout@v7
+      # Installe uv
+      - uses: astral-sh/setup-uv@v10.4.2
+      # Installe les versions exactes de uv.lock
+      - run: uv sync --locked
+      # Vérifie la mise en forme, sans rien modifier
+      - run: uv run ruff format --check .
+      # Cherche les erreurs
+      - run: uv run ruff check .
+      # Vérifie les types
+      - run: uv run pyright
+      # Lance les tests
+      - run: uv run pytest
