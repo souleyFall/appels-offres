@@ -1,7 +1,7 @@
 [project]
 name = "appels-offres"
 version = "0.1.0"
-description = "Extraire l'essentiel des appels d'offres publics"readme = "README.md"
+description = "Extraire l'essentiel des appels d'offres publics"
 requires-python = ">=3.15"
 dependencies = []
 
