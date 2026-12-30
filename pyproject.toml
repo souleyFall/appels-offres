@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Extraire l'essentiel des appels d'offres publics"
 readme = "README.md"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 appels-offres = "appels_offres:main"
