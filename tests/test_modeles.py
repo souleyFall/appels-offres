@@ -1,8 +1,9 @@
 from datetime import date
 
 import pytest
-from appels_offres.modeles import Annonce, Lot, Montant
 from pydantic import ValidationError
+
+from appels_offres.modeles import Annonce, Lot, Montant
 
 
 def test_annonce_piemont() -> None:
