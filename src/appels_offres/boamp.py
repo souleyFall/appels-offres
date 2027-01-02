@@ -1,8 +1,15 @@
 import json
+from typing import Any
 
 import httpx
 
 ADRESSE = "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records"
+
+
+def en_liste(valeur: Any) -> list[Any]:
+    if isinstance(valeur, dict):
+        return [valeur]
+    return valeur
 
 
 def recuperer(idweb: str) -> dict[str, str]:
@@ -21,10 +28,14 @@ def texte_utile(annonce: dict[str, str]) -> str:
         f"Acheteur : {annonce['nomacheteur']}",
         f"Objet : {annonce['objet']}",
     ]
-    for lot in avis["cac:ProcurementProjectLot"]:
+    for lot in en_liste(avis["cac:ProcurementProjectLot"]):
         projet = lot["cac:ProcurementProject"]
-        delai = lot["cac:TenderingProcess"]["cac:TenderSubmissionDeadlinePeriod"]
+        delai = lot["cac:TenderingProcess"].get("cac:TenderSubmissionDeadlinePeriod")
         lignes.append(projet["cbc:Name"]["#text"])
-        lignes.append(projet["cbc:Note"]["#text"])
-        lignes.append(f"Date limite : {delai['cbc:EndDate']}")
+        if "cbc:Note" in projet:
+            lignes.append(projet["cbc:Note"]["#text"])
+        if delai:
+            lignes.append(f"Date limite : {delai['cbc:EndDate']}")
+        else:
+            lignes.append("Date limite : absente")
     return "\n".join(lignes)
